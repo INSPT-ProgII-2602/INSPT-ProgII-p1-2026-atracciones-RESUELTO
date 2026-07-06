@@ -1,0 +1,70 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>0</x><y>160</y><w>330</w><h>190</h></coordinates><panel_attributes>AdrenalinaPOO
+--
+
+--
++ AdrenalinaPOO()
++ agregarAtraccion(Atraccion): void
++ agregarAtraccion(double,boolean,String,int,int): void
++ atraccionesPeligrosas(double): ArrayList&lt;Informacion&gt;
++ requiereInspeccionEspecial(int): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>410</x><y>160</y><w>250</w><h>200</h></coordinates><panel_attributes>/Atraccion/
+--
+- nombre: String
+- capacidadMaxPersonas: int
+- diasDesdeMantenimiento: int
+_+ DIVISOR_INTENSIDAD_MAX: int=5_
+--
++ Atraccion(String,int,int)
++ getCapacidadMaxPersonas(): int
++ getInfo(): Informacion
+- nivelIntensidadBase(): double
++ nivelIntensidadFinal(): double
+/+ nivelIntensidadEspecifica(): double/
++ requiereInspeccionEspecial(int): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>250</y><w>110</w><h>50</h></coordinates><panel_attributes>lt=&lt;-
+- atracciones
+m1=*</panel_attributes><additional_attributes>90;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>690</x><y>170</y><w>320</w><h>190</h></coordinates><panel_attributes>AtraccionAcuatica
+--
+- volumenAgua: double
+- conCaidasAbruptas: boolean
+_+ DIVISOR_VOLUMEN_INTENSIDAD: double=1000_
+_+ PUNTOS_POR_CAIDAS: int=20_
+--
++ AtraccionAcuatica(double, boolean, String, int, int)
++ nivelIntensidadEspecifica(): double</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>290</x><y>530</y><w>390</w><h>140</h></coordinates><panel_attributes>MontaniaRusaColgante
+--
+- coefAerodinamia: double
+_+ AERO_MIN: double=0.1_
+_+ AERO_MAX: double=0.3_
+_+ GIRO_FUERTE: int=135_
+--
++ MontaniaRusaColgante(double,ArrayList&lt;Giro&gt;,String,int,int)
++ nivelIntensidadEspecifica(): double</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>340</x><y>390</y><w>290</w><h>110</h></coordinates><panel_attributes>MontaniaRusa
+--
+_+ GIRO_INTENSO: int=180_
+--
++ MontaniaRusa(ArrayList&lt;Giro&gt;,String,int,int)
++ nivelIntensidadEspecifica(): double
++ acumuladorIntensidad(double): double</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>650</x><y>260</y><w>60</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;40;10</additional_attributes></element><element><id>Relation</id><coordinates><x>520</x><y>350</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>490</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>700</x><y>400</y><w>210</w><h>190</h></coordinates><panel_attributes>Giro
+--
+- grados: double
+- fuerzaG: double
+_+ GIRO_MIN: int=0_
+_+ GIRO_MAX: int=360_
+--
++ Giro(double, double)
++ getFuerzaG(): double
++ isMayorOIgualA(double): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>620</x><y>430</y><w>100</w><h>50</h></coordinates><panel_attributes>lt=&lt;-
+- giros
+m1=*</panel_attributes><additional_attributes>80;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>430</x><y>30</y><w>210</w><h>100</h></coordinates><panel_attributes>Informacion
+--
+- nombre: String
+- nivelIntensidad: double
+--
++ Informacion(String, double)
++ toString(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>530</x><y>120</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>710</x><y>30</y><w>290</w><h>120</h></coordinates><panel_attributes>Utilitaria
+--
+
+--
+- Utilitaria()
+_+ validarCadena(String): String_
+_+ validarMayorACero(double): double_
+_+ validarEntre(double, double, double): double_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>630</x><y>90</y><w>100</w><h>30</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>80;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>900</x><y>130</y><w>140</w><h>360</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>100;10;120;10;120;340;10;340</additional_attributes></element><element><id>Relation</id><coordinates><x>670</x><y>90</y><w>380</w><h>550</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>330;10;360;10;360;530;10;530</additional_attributes></element><element><id>Relation</id><coordinates><x>650</x><y>110</y><w>80</w><h>110</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>60;10;30;10;30;90;10;90</additional_attributes></element></diagram>
